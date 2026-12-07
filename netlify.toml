@@ -1,0 +1,9 @@
+# Paths are relative to the base directory.
+# Astro 7 needs Node.js >= 22.23.4. "22" installs the latest 22.x.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
