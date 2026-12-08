@@ -427,31 +427,6 @@ article h3 a:hover {
 	margin: 0.3rem 0 0;
 }
 
-.notice {
-	margin-top: 1.25rem;
-	max-width: 40rem;
-	padding: 1.4rem 1.45rem 1.5rem;
-	background: #fff;
-	border-radius: 1.6rem 2.6rem 1.6rem 2.2rem;
-}
-
-.notice h3 {
-	margin: 0 0 0.45rem;
-	font-size: 1.7rem;
-}
-
-.notice p {
-	margin: 0.45rem 0 0;
-}
-
-.notice p.en {
-	color: var(--muted);
-}
-
-.notice code {
-	font-size: 0.92em;
-}
-
 .site-footer {
 	padding: 0 0 2.5rem;
 }

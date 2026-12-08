@@ -5,11 +5,9 @@ import {
 	getPosts,
 	publicPostUrl,
 	wordpressHtml,
-	wordpressOrigin,
 } from "../lib/wordpress";
 
 const result = await getPosts(6);
-const origin = wordpressOrigin();
 const description =
 	"Keda Keto is een keto-voedingsmerk. Helder eten, felle smaak, en verhalen uit WordPress.";
 ---
@@ -76,19 +74,14 @@ const description =
 		</div>
 	</section>
 
-	<section class="stories" id="verhalen" aria-labelledby="stories-heading">
-		<div class="shell">
-			<div class="section-head">
-				<h2 id="stories-heading">Verhalen</h2>
-				{
-					result.posts.length > 0 && (
+	{
+		result.posts.length > 0 && (
+			<section class="stories" id="verhalen" aria-labelledby="stories-heading">
+				<div class="shell">
+					<div class="section-head">
+						<h2 id="stories-heading">Verhalen</h2>
 						<p class="section-note">Nieuwste berichten uit WordPress</p>
-					)
-				}
-			</div>
-
-			{
-				result.posts.length > 0 ? (
+					</div>
 					<ol class="post-list">
 						{result.posts.map((post) => {
 							const href = publicPostUrl(post.link);
@@ -115,36 +108,8 @@ const description =
 							);
 						})}
 					</ol>
-				) : result.unavailable ? (
-					<div class="notice" role="status">
-						<h3>WordPress is nog niet bereikbaar</h3>
-						<p>{result.message}</p>
-						<p>
-							Verwacht adres: <code>{origin}</code>
-						</p>
-						<p>
-							Start de containers, rond de installatie af en sla de permalinks één keer op.
-							Tot die tijd blijft dit de merkschil.
-						</p>
-						<p class="en">
-							WordPress is not reachable yet. Start it, finish the installer, and save
-							permalinks once. This page stays the brand shell until then.
-						</p>
-					</div>
-				) : (
-					<div class="notice" role="status">
-						<h3>Nog geen berichten</h3>
-						<p>
-							WordPress antwoordt, maar er is nog geen gepubliceerd bericht. Schrijf er een
-							in wp-admin; de nieuwste berichten verschijnen hier.
-						</p>
-						<p class="en">
-							WordPress is up, but nothing is published yet. Publish a post and it will show
-							here.
-						</p>
-					</div>
-				)
-			}
-		</div>
-	</section>
+				</div>
+			</section>
+		)
+	}
 </Base>

@@ -39,7 +39,7 @@ npm run dev
 
 Open http://localhost:4321.
 
-`npm run dev` leest WordPress bij elk verzoek. `npm run build` leest het één keer tijdens de build. Lukt dat niet, dan slaagt de build alsnog en toont de homepage de lege toestand.
+`npm run dev` leest WordPress bij elk verzoek. `npm run build` leest het één keer tijdens de build. Zonder gepubliceerde berichten slaagt de build alsnog en blijft de Verhalen-sectie weg.
 
 ### Omgevingsvariabelen
 
@@ -79,7 +79,7 @@ Opslaan ververst de rewrite-regels. Bij “Gewoon” kan `/wp-json/` een 404 gev
    - Node.js: `22` (`NODE_VERSION`; de nieuwste 22.x, de app vraagt 22.23.4 of nieuwer)
 5. Zet de variabele `WP_URL` vóór de eerste deploy. In de import-wizard, of daarna via **Project configuration → Environment variables → Add a variable**. Sleutel: `WP_URL`. Waarde: de basis-URL van WordPress, zonder slash aan het eind. Netlify moet dat adres tijdens de build kunnen bereiken. `http://localhost:8080` werkt alleen op je eigen machine.
 6. Deploy de site. Netlify geeft het site-adres; deze repo legt er geen vast.
-7. Na een nieuw WordPress-bericht start je een nieuwe deploy. De statische build legt berichten vast op het moment van bouwen. Lukt de REST-call niet, dan slaagt de deploy alsnog en toont de site de lege toestand.
+7. Na een nieuw WordPress-bericht start je een nieuwe deploy. De statische build legt berichten vast op het moment van bouwen. Zonder berichten slaagt de deploy alsnog en toont de homepage de Verhalen-sectie niet.
 
 ## English
 
@@ -111,7 +111,7 @@ npm run dev
 
 Open http://localhost:4321.
 
-`npm run dev` reads WordPress on each request. `npm run build` reads it once at build time. If that request fails, the build still succeeds and the homepage shows the empty state.
+`npm run dev` reads WordPress on each request. `npm run build` reads it once at build time. With no published posts, the build still succeeds and the stories section is left off the homepage.
 
 ### Environment variables
 
@@ -151,4 +151,4 @@ Saving flushes rewrite rules. With “Plain”, `/wp-json/` can 404. The choice 
    - Node.js: `22` (`NODE_VERSION`; the latest 22.x, and the app requires 22.23.4 or newer)
 5. Set `WP_URL` before the first deploy. In the import wizard, or afterwards under **Project configuration → Environment variables → Add a variable**. Key: `WP_URL`. Value: the WordPress base URL, with no trailing slash. Netlify must be able to reach that address during the build. `http://localhost:8080` only works on your own machine.
 6. Deploy the site. Netlify assigns the site address; this repo does not set one.
-7. After you publish a new WordPress post, start a new deploy. The static build snapshots posts at build time. If the REST call fails, the deploy still succeeds and the site shows the empty state.
+7. After you publish a new WordPress post, start a new deploy. The static build snapshots posts at build time. With no posts, the deploy still succeeds and the homepage leaves out the stories section.
