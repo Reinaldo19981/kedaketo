@@ -9,78 +9,135 @@ import {
 
 const result = await getPosts(6);
 const description =
-	"Keda Keto is een keto-voedingsmerk. Helder eten, felle smaak, en verhalen uit WordPress.";
+	"Keda Keto is a keto food brand. Clear plates, bright flavor, and a short list of ingredients.";
+
+const plates = [
+	{
+		name: "Lemon avocado",
+		line: "Ripe avocado, lemon, salt, and olive oil.",
+		swatch: "plate-lemon",
+	},
+	{
+		name: "Herb eggs",
+		line: "Eggs, soft herbs, and plenty of pepper.",
+		swatch: "plate-herb",
+	},
+	{
+		name: "Citrus greens",
+		line: "Bitter leaves, orange, and olive oil.",
+		swatch: "plate-citrus",
+	},
+	{
+		name: "Berry cream",
+		line: "Thick cream and a few berries. Nothing else.",
+		swatch: "plate-berry",
+	},
+];
+
+const questions = [
+	{
+		q: "Is this a shop?",
+		a: "No. This page is the brand. There is no cart and no price list. Stories show up when someone publishes them.",
+		open: true,
+	},
+	{
+		q: "What does keto mean here?",
+		a: "Meals built on fat and vegetables, with sugar kept out of the way. The plate stays short so the flavor can be loud.",
+	},
+	{
+		q: "Do the plates use nuts?",
+		a: "Only when a note says so. The four plates on this page do not.",
+	},
+	{
+		q: "Where do the stories come from?",
+		a: "From WordPress. If nothing is published yet, that part of the page stays quiet.",
+	},
+];
 ---
 
 <Base title="Keda Keto" description={description}>
-	<section class="hero" aria-labelledby="hero-title">
-		<div class="hero-field">
-			<div class="blob blob-lime" aria-hidden="true"></div>
-			<div class="blob blob-mango" aria-hidden="true"></div>
-			<div class="blob blob-soft" aria-hidden="true"></div>
-			<div class="hero-type">
-				<h1 id="hero-title">
-					<span class="hero-keda">Keda</span>
-					<span class="hero-keto">Keto</span>
-				</h1>
-			</div>
-			<svg class="hero-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-				<path
-					fill="currentColor"
-					d="M0 72C160 128 300 24 520 52C760 84 920 148 1160 104C1280 82 1360 78 1440 96V160H0Z"
-				></path>
-			</svg>
-		</div>
-		<div class="shell hero-lead">
-			<p class="lead">Eten dat licht voelt.</p>
-			<p class="sub">Felle smaak, zachte vorm, en ruimte op het bord.</p>
-			<p class="flavors">Avocado · Citroen · Bes · Olijfolie</p>
+	<section class="hero">
+		<div class="shell">
+			<h1>Keto food, with room on the plate.</h1>
+			<p class="hero-support">Fat, vegetables, and enough quiet to taste them.</p>
 		</div>
 	</section>
 
-	<section class="approach" id="aanpak" aria-labelledby="aanpak-heading">
-		<div class="shell">
-			<div class="section-intro">
-				<h2 id="aanpak-heading">Zo eten we</h2>
-				<p>Drie afspraken in de keuken. Meer hebben we niet nodig.</p>
+	<section class="intro" aria-labelledby="intro-heading">
+		<div class="shell intro-grid">
+			<div>
+				<h2 id="intro-heading">Yes, it is still satisfying.</h2>
 			</div>
-			<ol class="principles">
-				<li class="principle principle-berry">
-					<span class="principle-num" aria-hidden="true">01</span>
-					<h3>Vet als basis</h3>
-					<p>Romig en rustig, zonder een suikerstorm.</p>
+			<div class="intro-copy">
+				<p>
+					People expect keto to feel strict. Keda Keto cooks the other way: a short list,
+					a lot of olive oil, and color that belongs on the plate.
+				</p>
+				<div class="intro-panel" aria-hidden="true">
+					<span>Lemon</span>
+					<span>Herbs</span>
+					<span>Olive oil</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="how" id="how" aria-labelledby="how-heading">
+		<div class="shell">
+			<h2 id="how-heading">How we eat</h2>
+			<ol class="how-grid">
+				<li>
+					<h3>Fat first</h3>
+					<p>Creamy meals, without a sugar rush behind them.</p>
 				</li>
-				<li class="principle principle-lime">
-					<span class="principle-num" aria-hidden="true">02</span>
-					<h3>Groente voorop</h3>
-					<p>Kleur hoort op het bord, niet ernaast.</p>
+				<li>
+					<h3>Vegetables in the middle</h3>
+					<p>Color sits on the plate, not in a pile on the side.</p>
 				</li>
-				<li class="principle principle-mango">
-					<span class="principle-num" aria-hidden="true">03</span>
-					<h3>Kort en duidelijk</h3>
-					<p>Weinig ingrediënten, goed klaargemaakt.</p>
+				<li>
+					<h3>A short list</h3>
+					<p>Few ingredients, cooked so you can name every one.</p>
 				</li>
 			</ol>
 		</div>
 	</section>
 
-	<section class="statement" id="smaak" aria-labelledby="smaak-heading">
-		<div class="shell statement-inner">
-			<h2 id="smaak-heading">Helder eten.<br /><span class="mark">Felle smaak.</span></h2>
-			<p>
-				Keda Keto is een keto-merk voor dagen waarop je licht wilt blijven en toch iets wilt
-				proeven. Avocado, citroen, bessen en olijfolie. Herkenbaar, niet ingewikkeld.
-			</p>
+	<section class="plates" id="plates" aria-labelledby="plates-heading">
+		<div class="shell">
+			<div class="section-intro">
+				<h2 id="plates-heading">Four plates we come back to</h2>
+				<p>Not a menu. Just the meals the kitchen keeps making.</p>
+			</div>
+			<ul class="plate-grid">
+				{
+					plates.map((plate) => (
+						<li class="plate">
+							<div class:list={["plate-swatch", plate.swatch]} aria-hidden="true" />
+							<h3>{plate.name}</h3>
+							<p>{plate.line}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="quote" aria-label="Kitchen line">
+		<div class="shell">
+			<blockquote>
+				<p>Clear food. Bright flavor. That is the whole brief.</p>
+				<footer>Keda Keto kitchen</footer>
+			</blockquote>
 		</div>
 	</section>
 
 	{
 		result.posts.length > 0 && (
-			<section class="stories" id="verhalen" aria-labelledby="stories-heading">
+			<section class="stories" id="stories" aria-labelledby="stories-heading">
 				<div class="shell">
-					<div class="section-head">
-						<h2 id="stories-heading">Verhalen</h2>
-						<p class="section-note">Nieuwste berichten uit WordPress</p>
+					<div class="section-intro">
+						<h2 id="stories-heading">Stories</h2>
+						<p>Latest notes from WordPress.</p>
 					</div>
 					<ol class="post-list">
 						{result.posts.map((post) => {
@@ -112,4 +169,51 @@ const description =
 			</section>
 		)
 	}
+
+	<section class="questions" id="questions" aria-labelledby="questions-heading">
+		<div class="shell questions-grid">
+			<div>
+				<h2 id="questions-heading">Before you ask</h2>
+				<p>If it is not here, it is not a secret. We just have not written it down yet.</p>
+			</div>
+			<div class="faq">
+				{
+					questions.map((item) => (
+						<details open={item.open}>
+							<summary>{item.q}</summary>
+							<p>{item.a}</p>
+						</details>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="visit" id="write" aria-labelledby="visit-heading">
+		<div class="shell visit-card">
+			<div>
+				<p class="visit-kicker">On this page</p>
+				<h2 id="visit-heading">The kitchen lives here</h2>
+				<p>There is no counter and no queue. Notes land on this page when they are ready.</p>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt>What</dt>
+					<dd>Keto plates, short and clear</dd>
+				</div>
+				<div>
+					<dt>When</dt>
+					<dd>Whenever a story is published</dd>
+				</div>
+				<div>
+					<dt>Flavor</dt>
+					<dd>Lemon, herbs, olive oil, berries</dd>
+				</div>
+				<div>
+					<dt>Reach</dt>
+					<dd>The note at the bottom of the page</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
 </Base>

@@ -38,7 +38,7 @@ export async function getPosts(limit = 6): Promise<PostsResult> {
 			return {
 				posts: [],
 				unavailable: true,
-				message: `De REST API antwoordde met status ${response.status}.`,
+				message: `The REST API responded with status ${response.status}.`,
 			};
 		}
 
@@ -47,7 +47,7 @@ export async function getPosts(limit = 6): Promise<PostsResult> {
 			return {
 				posts: [],
 				unavailable: true,
-				message: "De REST API gaf geen lijst met berichten terug.",
+				message: "The REST API did not return a list of posts.",
 			};
 		}
 
@@ -60,7 +60,7 @@ export async function getPosts(limit = 6): Promise<PostsResult> {
 		return {
 			posts: [],
 			unavailable: true,
-			message: "Geen verbinding met WordPress.",
+			message: "Could not connect to WordPress.",
 		};
 	}
 }
@@ -83,7 +83,7 @@ function isPost(value: unknown): value is WordPressPost {
 export function formatPostDate(iso: string): string {
 	const date = new Date(iso);
 	if (Number.isNaN(date.getTime())) return "";
-	return new Intl.DateTimeFormat("nl-NL", {
+	return new Intl.DateTimeFormat("en", {
 		day: "numeric",
 		month: "long",
 		year: "numeric",

@@ -9,7 +9,7 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<html lang="nl">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,31 +21,37 @@ const { title, description } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body>
-		<a class="skip" href="#inhoud">Naar de inhoud</a>
+		<a class="skip" href="#content">Skip to content</a>
 		<header class="site-header">
-			<p class="announce">Licht eten, felle smaak.</p>
-			<div class="nav-bar">
-				<nav class="nav-row" aria-label="Op deze pagina">
-					<div class="nav-side nav-left">
-						<a href="#aanpak">Aanpak</a>
-						<a href="#smaak">Smaak</a>
-					</div>
-					<a class="brand" href="/">Keda Keto</a>
-					<div class="nav-side nav-right">
-						<a href="#verhalen">Verhalen</a>
-						<a href="#contact">Contact</a>
-					</div>
+			<div class="bar">
+				<a class="brand" href="/">Keda Keto</a>
+				<nav class="bar-links" aria-label="On this page">
+					<a href="#how">How we eat</a>
+					<a href="#plates">Plates</a>
+					<a href="#questions">Questions</a>
 				</nav>
-				<div class="nav-curve" aria-hidden="true"></div>
+				<div class="bar-actions">
+					<p class="bar-note">Cooked simply</p>
+					<a class="bar-button" href="#write">Write</a>
+				</div>
 			</div>
 		</header>
-		<main id="inhoud">
+		<main id="content">
 			<slot />
 		</main>
-		<footer class="site-footer" id="contact">
-			<div class="shell footer-inner">
+		<footer class="site-footer">
+			<div class="shell footer-top">
 				<p class="footer-name">Keda Keto</p>
-				<p>Keto-eten, zacht van vorm.</p>
+				<p class="footer-line">Keto food with a short list and a bright flavor.</p>
+			</div>
+			<div class="shell footer-bottom">
+				<nav aria-label="Footer">
+					<a href="#how">How we eat</a>
+					<a href="#plates">Plates</a>
+					<a href="#questions">Questions</a>
+					<a href="#stories">Stories</a>
+				</nav>
+				<p>Notes from the kitchen, when they are ready.</p>
 			</div>
 		</footer>
 	</body>
