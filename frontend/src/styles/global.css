@@ -1,8 +1,3 @@
-@import "@fontsource/fredoka/latin-600.css";
-@import "@fontsource/fredoka/latin-700.css";
-@import "@fontsource/outfit/latin-400.css";
-@import "@fontsource/outfit/latin-500.css";
-
 :root {
 	--cream: #fbf6ee;
 	--paper: #fffdf8;
@@ -14,8 +9,8 @@
 	--lime: #e4f26a;
 	--mango: #f0a04b;
 	--leaf: #d7ebc4;
-	--display: "Fredoka", "Avenir Next", "Segoe UI", sans-serif;
-	--sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+	--display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+	--sans: "Inter", "Segoe UI", sans-serif;
 	--page: 72rem;
 	--header: 5.25rem;
 }
