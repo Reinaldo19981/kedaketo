@@ -11,84 +11,140 @@ import {
 const result = await getPosts(6);
 const origin = wordpressOrigin();
 const description =
-	"Keda Keto is een keto-voedingsmerk. Verhalen die in WordPress staan, verschijnen op deze pagina.";
+	"Keda Keto is een keto-voedingsmerk. Helder eten, felle smaak, en verhalen uit WordPress.";
 ---
 
 <Base title="Keda Keto" description={description}>
-	<section class="hero">
-		<p class="kicker">Keto food</p>
-		<h1>Keda Keto</h1>
-		<p class="lead">Keto-eten, helder en zonder poespas.</p>
-		<p class="sub">Verhalen die je publiceert in WordPress komen hier te staan.</p>
+	<section class="hero" aria-labelledby="hero-title">
+		<div class="hero-field">
+			<div class="blob blob-lime" aria-hidden="true"></div>
+			<div class="blob blob-mango" aria-hidden="true"></div>
+			<div class="blob blob-soft" aria-hidden="true"></div>
+			<div class="hero-type">
+				<h1 id="hero-title">
+					<span class="hero-keda">Keda</span>
+					<span class="hero-keto">Keto</span>
+				</h1>
+			</div>
+			<svg class="hero-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+				<path
+					fill="currentColor"
+					d="M0 72C160 128 300 24 520 52C760 84 920 148 1160 104C1280 82 1360 78 1440 96V160H0Z"
+				></path>
+			</svg>
+		</div>
+		<div class="shell hero-lead">
+			<p class="lead">Eten dat licht voelt.</p>
+			<p class="sub">Felle smaak, zachte vorm, en ruimte op het bord.</p>
+			<p class="flavors">Avocado · Citroen · Bes · Olijfolie</p>
+		</div>
 	</section>
 
-	<section class="stories" aria-labelledby="stories-heading">
-		<div class="section-head">
-			<h2 id="stories-heading">Verhalen</h2>
+	<section class="approach" id="aanpak" aria-labelledby="aanpak-heading">
+		<div class="shell">
+			<div class="section-intro">
+				<h2 id="aanpak-heading">Zo eten we</h2>
+				<p>Drie afspraken in de keuken. Meer hebben we niet nodig.</p>
+			</div>
+			<ol class="principles">
+				<li class="principle principle-berry">
+					<span class="principle-num" aria-hidden="true">01</span>
+					<h3>Vet als basis</h3>
+					<p>Romig en rustig, zonder een suikerstorm.</p>
+				</li>
+				<li class="principle principle-lime">
+					<span class="principle-num" aria-hidden="true">02</span>
+					<h3>Groente voorop</h3>
+					<p>Kleur hoort op het bord, niet ernaast.</p>
+				</li>
+				<li class="principle principle-mango">
+					<span class="principle-num" aria-hidden="true">03</span>
+					<h3>Kort en duidelijk</h3>
+					<p>Weinig ingrediënten, goed klaargemaakt.</p>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="statement" id="smaak" aria-labelledby="smaak-heading">
+		<div class="shell statement-inner">
+			<h2 id="smaak-heading">Helder eten.<br /><span class="mark">Felle smaak.</span></h2>
+			<p>
+				Keda Keto is een keto-merk voor dagen waarop je licht wilt blijven en toch iets wilt
+				proeven. Avocado, citroen, bessen en olijfolie. Herkenbaar, niet ingewikkeld.
+			</p>
+		</div>
+	</section>
+
+	<section class="stories" id="verhalen" aria-labelledby="stories-heading">
+		<div class="shell">
+			<div class="section-head">
+				<h2 id="stories-heading">Verhalen</h2>
+				{
+					result.posts.length > 0 && (
+						<p class="section-note">Nieuwste berichten uit WordPress</p>
+					)
+				}
+			</div>
+
 			{
-				result.posts.length > 0 && (
-					<p class="section-note">Nieuwste berichten uit WordPress</p>
+				result.posts.length > 0 ? (
+					<ol class="post-list">
+						{result.posts.map((post) => {
+							const href = publicPostUrl(post.link);
+							const title = wordpressHtml(post.title.rendered);
+							const excerpt = wordpressHtml(post.excerpt.rendered);
+							return (
+								<li>
+									<article>
+										{post.date && (
+											<time datetime={post.date}>{formatPostDate(post.date)}</time>
+										)}
+										<h3>
+											{href ? (
+												<a href={href}>
+													<span set:html={title} />
+												</a>
+											) : (
+												<span set:html={title} />
+											)}
+										</h3>
+										<div class="excerpt" set:html={excerpt} />
+									</article>
+								</li>
+							);
+						})}
+					</ol>
+				) : result.unavailable ? (
+					<div class="notice" role="status">
+						<h3>WordPress is nog niet bereikbaar</h3>
+						<p>{result.message}</p>
+						<p>
+							Verwacht adres: <code>{origin}</code>
+						</p>
+						<p>
+							Start de containers, rond de installatie af en sla de permalinks één keer op.
+							Tot die tijd blijft dit de merkschil.
+						</p>
+						<p class="en">
+							WordPress is not reachable yet. Start it, finish the installer, and save
+							permalinks once. This page stays the brand shell until then.
+						</p>
+					</div>
+				) : (
+					<div class="notice" role="status">
+						<h3>Nog geen berichten</h3>
+						<p>
+							WordPress antwoordt, maar er is nog geen gepubliceerd bericht. Schrijf er een
+							in wp-admin; de nieuwste berichten verschijnen hier.
+						</p>
+						<p class="en">
+							WordPress is up, but nothing is published yet. Publish a post and it will show
+							here.
+						</p>
+					</div>
 				)
 			}
 		</div>
-
-		{
-			result.posts.length > 0 ? (
-				<ol class="post-list">
-					{result.posts.map((post) => {
-						const href = publicPostUrl(post.link);
-						const title = wordpressHtml(post.title.rendered);
-						const excerpt = wordpressHtml(post.excerpt.rendered);
-						return (
-							<li>
-								<article>
-									{post.date && (
-										<time datetime={post.date}>{formatPostDate(post.date)}</time>
-									)}
-									<h3>
-										{href ? (
-											<a href={href}>
-												<span set:html={title} />
-											</a>
-										) : (
-											<span set:html={title} />
-										)}
-									</h3>
-									<div class="excerpt" set:html={excerpt} />
-								</article>
-							</li>
-						);
-					})}
-				</ol>
-			) : result.unavailable ? (
-				<div class="notice" role="status">
-					<h3>WordPress is nog niet bereikbaar</h3>
-					<p>{result.message}</p>
-					<p>
-						Verwacht adres: <code>{origin}</code>
-					</p>
-					<p>
-						Start de containers, rond de installatie af en sla de permalinks één keer op.
-						Tot die tijd blijft dit de merkschil.
-					</p>
-					<p class="en">
-						WordPress is not reachable yet. Start it, finish the installer, and save
-						permalinks once. This page stays the brand shell until then.
-					</p>
-				</div>
-			) : (
-				<div class="notice" role="status">
-					<h3>Nog geen berichten</h3>
-					<p>
-						WordPress antwoordt, maar er is nog geen gepubliceerd bericht. Schrijf er een
-						in wp-admin; de nieuwste berichten verschijnen hier.
-					</p>
-					<p class="en">
-						WordPress is up, but nothing is published yet. Publish a post and it will show
-						here.
-					</p>
-				</div>
-			)
-		}
 	</section>
 </Base>
