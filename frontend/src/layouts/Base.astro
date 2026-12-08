@@ -23,22 +23,26 @@ const { title, description } = Astro.props;
 	<body>
 		<a class="skip" href="#inhoud">Naar de inhoud</a>
 		<header class="site-header">
-			<div class="shell header-inner">
-				<a class="brand" href="/">
-					<span class="brand-mark" aria-hidden="true">K</span>
-					<span class="brand-name">Keda Keto</span>
-				</a>
-				<nav class="site-nav" aria-label="Op deze pagina">
-					<a href="#aanpak">Aanpak</a>
-					<a href="#smaak">Smaak</a>
-					<a href="#verhalen">Verhalen</a>
+			<p class="announce">Licht eten, felle smaak.</p>
+			<div class="nav-bar">
+				<nav class="nav-row" aria-label="Op deze pagina">
+					<div class="nav-side nav-left">
+						<a href="#aanpak">Aanpak</a>
+						<a href="#smaak">Smaak</a>
+					</div>
+					<a class="brand" href="/">Keda Keto</a>
+					<div class="nav-side nav-right">
+						<a href="#verhalen">Verhalen</a>
+						<a href="#contact">Contact</a>
+					</div>
 				</nav>
+				<div class="nav-curve" aria-hidden="true"></div>
 			</div>
 		</header>
 		<main id="inhoud">
 			<slot />
 		</main>
-		<footer class="site-footer">
+		<footer class="site-footer" id="contact">
 			<div class="shell footer-inner">
 				<p class="footer-name">Keda Keto</p>
 				<p>Keto-eten, zacht van vorm.</p>
